@@ -1,0 +1,16 @@
+name = "tabeei"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Workers AI: بيشغّل إعادة الصياغة من غير أي مفتاح خارجي
+[ai]
+binding = "AI"
+
+# المتغيرات العامة (مش أسرار)
+[vars]
+ALLOWED_ORIGIN = "https://yassinmohamed03.github.io"
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+
+# الأسرار بتتحط بالأمر:
+#   wrangler secret put SAPLING_API_KEY
+#   wrangler secret put AIORNOT_API_KEY
