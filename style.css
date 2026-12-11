@@ -165,6 +165,7 @@ html[dir=ltr] .verdict-line{font-family:var(--lat-display); font-size:clamp(1.3r
 .verdict-sub{color:var(--muted); font-size:.9rem; margin:0; max-width:56ch}
 .ruler{position:relative; height:44px; margin-top:6px}
 .ruler-track{position:absolute; inset-inline:0; top:20px; height:3px; border-radius:2px; background:linear-gradient(90deg,rgba(127,209,174,.55),rgba(200,164,92,.45) 55%,rgba(217,113,79,.6))}
+html[dir=rtl] .ruler-track{background:linear-gradient(90deg,rgba(217,113,79,.65),rgba(200,164,92,.45) 45%,rgba(127,209,174,.55))}
 .ruler-ticks{position:absolute; inset-inline:0; top:14px; height:15px; background-image:repeating-linear-gradient(90deg,rgba(243,238,228,.28) 0 1px,transparent 1px 10%); opacity:.55}
 .ruler-needle{position:absolute; top:6px; width:2px; height:32px; background:var(--cream); border-radius:2px; transition:left .9s var(--ease); box-shadow:0 0 14px rgba(243,238,228,.55)}
 .ruler-needle::after{content:""; position:absolute; top:-4px; left:50%; transform:translateX(-50%); width:8px;height:8px;border-radius:50%;background:var(--cream)}
@@ -173,7 +174,7 @@ html[dir=ltr] .verdict-line{font-family:var(--lat-display); font-size:clamp(1.3r
 .sig{border:1px solid var(--line); border-radius:10px; padding:11px 13px; background:rgba(243,238,228,.018)}
 .sig-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:.82rem}
 .sig-top b{font-family:var(--mono); font-size:.72rem; font-weight:400; color:var(--muted)}
-.sig-bar{height:3px; border-radius:2px; background:rgba(243,238,228,.10); margin:8px 0 6px; position:relative; overflow:hidden}
+.sig-bar{height:2px; border-radius:2px; background:rgba(243,238,228,.10); margin:8px 0 6px; position:relative; overflow:hidden}
 .sig-bar i{position:absolute; inset-block:0; inset-inline-start:0; border-radius:2px; background:var(--gold); transition:width .8s var(--ease)}
 .sig-bar i[data-dir=human]{background:var(--mint)}
 .sig p{margin:0; font-size:.72rem; color:var(--muted-2); line-height:1.55}
