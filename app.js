@@ -183,6 +183,8 @@
     document.querySelectorAll('.ruler-scale').forEach(el => { el.innerHTML = '<span>0</span><span>50</span><span>100</span>'; });
     updateStatus();
     countText(); countCode(); countHuman();
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    if (lastResult) { lastKind === 'code' ? renderCodeResult(lastResult) : renderTextResult(lastResult); }
   }
 
   function updateStatus() {
@@ -244,6 +246,7 @@
 
   /* ── result rendering ── */
   const RESULT = $('#result');
+  let lastResult = null, lastKind = '';
   function setEmpty() {
     RESULT.innerHTML = '<div class="empty" id="result-empty"><span class="empty-mark" aria-hidden="true">§</span><p>' + esc(t('result.empty')) + '</p></div>';
   }
@@ -252,6 +255,7 @@
   }
 
   function renderTextResult(res) {
+    lastResult = res; lastKind = 'text';
     const dir = document.documentElement.dir;
     const side = dir === 'rtl' ? (100 - res.score) : res.score;
     const sigs = res.signals.map(s => {
@@ -294,6 +298,7 @@
   }
 
   function renderCodeResult(res) {
+    lastResult = res; lastKind = 'code';
     const notes = res.notes.map(n => '<li><span>' + esc(t('note.' + n.id)) + ' — <b style="font-family:var(--mono);color:var(--cream)">' + esc(n.value) + '</b></span></li>').join('');
     RESULT.innerHTML =
       '<div class="code-read">' +
