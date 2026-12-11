@@ -276,7 +276,7 @@
           '<p class="label" style="margin:2px 0 0">' + esc(t('signals.label')) + '</p>' +
           '<ul class="signals">' + sigs + '</ul>' +
           '<p class="caveat"><span aria-hidden="true">§</span><span>' + esc(t(res.source === 'api' ? 'caveat.api' : 'caveat.local')) + '</span></p>' +
-          '<p class="src">' + res.words + ' ' + esc(t('unit.words')) + ' · ' + res.sentences + ' · ' + esc(res.source === 'api' ? (res.provider || 'api') : 'local') + '</p>' +
+          '<p class="src">' + res.words + ' ' + esc(t('unit.words')) + ' · ' + res.sentences + ' · ' + esc(res.source === 'api' ? (res.provider || 'api') : t('status.local')) + '</p>' +
         '</div>' +
       '</div>';
     const num = RESULT.querySelector('.score-num');
