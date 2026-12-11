@@ -58,12 +58,13 @@
       'foot.sub': 'فحص وإعادة صياغة — أداة شخصية',
       'status.local': 'وضع محلي', 'status.live': 'كشف مباشر',
       'status.local.t': 'المحرّك المحلي شغال. الكشف المباشر محتاج مفتاح على السيرفر.',
-      'status.live.t': 'النتائج جاية من خدمة كشف حقيقية.',
+      'status.live.t': 'النسبة جاية من موديل AI على السيرفر، مش كاشف تجاري معاير.',
+      'src.judge': 'رأي موديل AI',
       'verdict.ai': 'غالبًا مكتوب بالـ AI', 'verdict.leanAI': 'فيه علامات AI', 'verdict.unclear': 'مش واضح', 'verdict.human': 'غالبًا بشري',
       'band.high': 'ثقة عالية', 'band.mid': 'ثقة متوسطة', 'band.low': 'ثقة منخفضة',
       'score.cap': 'احتمال إنه مكتوب بالـ AI',
       'caveat.local': 'ده تقدير محلي من أنماط الأسلوب، مش خدمة كشف. النسبة بتزيد دقتها مع نص أطول.',
-      'caveat.api': 'النسبة من خدمة كشف، ولسه تقدير. الكتّاب اللي الإنجليزي مش لغتهم الأم معروف إنهم بياخدوا نسب أعلى غلط.',
+      'caveat.api': 'النسبة دي رأي موديل AI على السيرفر، مش كاشف تجاري معاير. دقتها بتقل مع النص القصير، والكتّاب اللي الإنجليزي مش لغتهم الأم معروف إنهم بياخدوا نسب أعلى غلط.',
       'signals.label': 'الإشارات اللي بنت عليها', 'sig.burstiness': 'تفاوت طول الجمل', 'sig.cliche': 'عبارات جاهزة', 'sig.variety': 'ثراء المفردات',
       'sig.starts': 'تنوّع بدايات الجمل', 'sig.personal': 'أسلوب شخصي', 'sig.punctuation': 'تنوّع الترقيم', 'sig.paragraphs': 'تشابه الفقرات',
       'sig.burstiness.d': 'البشر بيكتبوا جمل قصيرة وطويلة مع بعض. الجمل المتساوية إشارة آلية.',
@@ -137,12 +138,13 @@
       'foot.sub': 'Detection and rewriting — a personal tool',
       'status.local': 'Local mode', 'status.live': 'Live detection',
       'status.local.t': 'Running the local engine. Live detection needs a key on the server.',
-      'status.live.t': 'Scores come from a live detection service.',
+      'status.live.t': 'The score comes from an AI model on the server, not a calibrated commercial detector.',
+      'src.judge': 'AI model opinion',
       'verdict.ai': 'Most likely AI-written', 'verdict.leanAI': 'Shows AI marks', 'verdict.unclear': 'Unclear', 'verdict.human': 'Most likely human',
       'band.high': 'High confidence', 'band.mid': 'Medium confidence', 'band.low': 'Low confidence',
       'score.cap': 'Likelihood it is AI-written',
       'caveat.local': 'A local estimate from style patterns, not a detection service. Longer text gives a steadier read.',
-      'caveat.api': 'From a detection service, still an estimate. Non-native English writers are known to score higher than they should.',
+      'caveat.api': "This score is an AI model's opinion on the server, not a calibrated commercial detector. It is weaker on short text, and non-native English writers are known to score higher than they should.",
       'signals.label': 'The signals behind it', 'sig.burstiness': 'Sentence length spread', 'sig.cliche': 'Stock phrases', 'sig.variety': 'Vocabulary range',
       'sig.starts': 'Varied openings', 'sig.personal': 'Personal voice', 'sig.punctuation': 'Punctuation range', 'sig.paragraphs': 'Paragraph sameness',
       'sig.burstiness.d': 'People mix short and long sentences. Uniform lengths look machine-made.',
@@ -274,6 +276,7 @@
         '</div>' +
         '<div class="verdict-main">' +
           '<p class="verdict-line">' + esc(t('verdict.' + res.verdict)) + '</p>' +
+          (res.reason ? '<p class="verdict-sub">' + esc(res.reason) + '</p>' : '') +
           '<div class="ruler"><div class="ruler-track"></div><div class="ruler-ticks"></div>' +
             '<div class="ruler-needle" style="left:0"></div>' +
             '<div class="ruler-scale"><span>0</span><span>50</span><span>100</span></div></div>' +
@@ -332,7 +335,7 @@
         confidence: typeof j.confidence === 'number' ? j.confidence : 0.7,
         band: (j.confidence || 0.7) >= 0.66 ? 'high' : 'mid',
         verdict: score >= 78 ? 'ai' : score >= 58 ? 'leanAI' : score >= 42 ? 'unclear' : 'human',
-        signals: [], source: 'api', provider: j.provider || 'detector'
+        signals: [], source: 'api', provider: j.provider === 'workers-ai-judge' ? t('src.judge') : (j.provider || 'detector'), reason: j.reason || ''
       };
     } catch (e) { return { error: true }; } finally { clearTimeout(timer); }
   }
